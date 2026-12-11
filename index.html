@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teklif & Fatura Oluşturucu</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="editor">
+      <h1>🧾 Teklif &amp; Fatura</h1>
+      <div class="toolbar">
+        <button id="btn-new" class="btn">＋ Yeni</button>
+        <button id="btn-save" class="btn primary">💾 Kaydet</button>
+        <button id="btn-print" class="btn primary">🖨️ PDF / Yazdır</button>
+      </div>
+      <p class="note">Bu araç bilgi amaçlı teklif/fatura taslağı üretir. Resmi e-Fatura / e-Arşiv belgesi yerine geçmez.</p>
+
+      <fieldset>
+        <legend>Belge</legend>
+        <div class="grid">
+          <label>Tür
+            <select data-bind="type" id="f-type">
+              <option value="teklif">Teklif</option>
+              <option value="fatura">Fatura</option>
+              <option value="proforma">Proforma Fatura</option>
+            </select>
+          </label>
+          <label>Belge No <input data-bind="no" type="text"></label>
+          <label>Tarih <input data-bind="date" type="date"></label>
+          <label><span id="due-label">Geçerlilik Tarihi</span> <input data-bind="due" type="date"></label>
+          <label>Para Birimi
+            <select data-bind="currency">
+              <option value="TRY">₺ TRY</option><option value="USD">$ USD</option>
+              <option value="EUR">€ EUR</option><option value="GBP">£ GBP</option>
+            </select>
+          </label>
+          <label>İskonto (%) <input data-bind="discount" type="number" min="0" max="100" step="0.01"></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Firmam <small>(otomatik hatırlanır)</small></legend>
+        <label>Firma Adı <input data-bind="company.name" type="text"></label>
+        <label>Vergi Dairesi / No <input data-bind="company.taxInfo" type="text"></label>
+        <label>Adres <textarea data-bind="company.address" rows="2"></textarea></label>
+        <div class="grid">
+          <label>Telefon <input data-bind="company.phone" type="text"></label>
+          <label>E-posta <input data-bind="company.email" type="text"></label>
+        </div>
+        <label>IBAN / Banka <input data-bind="company.iban" type="text"></label>
+        <label>Logo <input id="logo" type="file" accept="image/*"></label>
+        <button id="logo-clear" class="btn small" type="button">Logoyu kaldır</button>
+      </fieldset>
+
+      <fieldset>
+        <legend>Müşteri</legend>
+        <label>Ad / Firma <input data-bind="customer.name" type="text"></label>
+        <label>Vergi Dairesi / No <input data-bind="customer.taxInfo" type="text"></label>
+        <label>Adres <textarea data-bind="customer.address" rows="2"></textarea></label>
+        <label>E-posta <input data-bind="customer.email" type="text"></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Kalemler</legend>
+        <div id="items"></div>
+        <button id="add-item" class="btn small" type="button">＋ Kalem ekle</button>
+      </fieldset>
+
+      <fieldset>
+        <legend>Not / Şartlar</legend>
+        <textarea data-bind="notes" rows="3" placeholder="Ödeme koşulları, teslim süresi, ek notlar..."></textarea>
+      </fieldset>
+
+      <fieldset>
+        <legend>Kayıtlı Belgeler</legend>
+        <div id="docs"></div>
+        <div class="toolbar">
+          <button id="btn-export" class="btn small" type="button">⬇ Yedek (JSON)</button>
+          <label class="btn small">⬆ Yedek yükle<input id="import" type="file" accept=".json,application/json" hidden></label>
+        </div>
+      </fieldset>
+    </aside>
+
+    <main class="preview"><article id="doc" class="sheet"></article></main>
+  </div>
+  <script src="calc.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
